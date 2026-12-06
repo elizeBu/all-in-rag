@@ -1,4 +1,6 @@
 import os
+from pathlib import Path #debug新增
+
 # hugging face镜像设置，如果国内环境无法使用启用该设置
 # os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'
 from dotenv import load_dotenv
@@ -11,7 +13,14 @@ from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
-markdown_path = "../../data/C1/markdown/easy-rl-chapter1.md"
+#markdown_path = "../../data/C1/markdown/easy-rl-chapter1.md"
+markdown_path = (
+    Path(__file__).resolve().parents[2]
+    / "data"
+    / "C1"
+    / "markdown"
+    / "easy-rl-chapter1.md"
+) #debug新增
 
 # 加载本地markdown文件
 loader = UnstructuredMarkdownLoader(markdown_path)
@@ -52,7 +61,8 @@ llm = ChatOpenAI(
     model="glm-4.7-flash-free",
     temperature=0.7,
     max_tokens=4096,
-    api_key=os.getenv("DEEPSEEK_API_KEY"),
+    # api_key=os.getenv("DEEPSEEK_API_KEY"),
+    api_key=os.getenv("AIHUBMIX_API_KEY") or os.getenv("DEEPSEEK_API_KEY"), #debug新增
     base_url="https://aihubmix.com/v1"
 )
 
